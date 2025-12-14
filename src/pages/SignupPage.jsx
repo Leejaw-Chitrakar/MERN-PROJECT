@@ -1,92 +1,143 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import './Pages.css';
+
 const SignUp = () => {
     const [credentials, setCredentials] = useState({ name: "", email: "", password: "", userType: "user", secrectKey: "" });
     const navigate = useNavigate();
+
     const handleClick = async (e) => {
-        // const {name, email, password} = credentials;
         e.preventDefault();
-        if(credentials.userType==="admin" && credentials.secrectKey!=="12345"){
-            // props.showAlert("Secrect Key is invalid for admin !!",'danger');
+        if (credentials.userType === "admin" && credentials.secrectKey !== "12345") {
+            alert("Secret Key is invalid for admin !!");
             return;
         }
-        // const name = e.target.name.value;
-        // const email = e.target.email.value;
-        // const password = e.target.password.value;
-        
-        const response = await fetch(`http://localhost:5000/api/auth/createuser`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                // "auth-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhjM2M4YTA4MDgxNWRiYTU2ZTAyNTk3In0sImlhdCI6MTc1NzY2MTM3MX0.h9-DVVkGq6R-VsD43wn7itudWYV8knuMZ1B3h6hRLjo"
-            },
-            body: JSON.stringify({ name: credentials.name, email: credentials.email, password: credentials.password , userType: credentials.userType}), // Correctly defined data object
-            // body:JSON.stringify({name, email, password}),
-        });
-        const json = await response.json();
-        console.log("signUp registered");
-        console.log(json);
 
-        if (json.success) {
-            // redirect to login page 
-            localStorage.setItem('accessToken', json.authtoken);
-            // window.location.href = '/login';
-            // alert("User registered successfully");
-            setCredentials({ name: "", email: "", password: "" , userType:"user", secrectKey:""});
-            navigate('/login');
-            // props.showAlert("User registered successfully", "success");
-        }
-        else {
-            // alert("Invalid password or user exists..");
-            // props.showAlert("Invalid password or user exists..", "danger");
+        try {
+            const response = await fetch(`http://localhost:5000/api/auth/createuser`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ name: credentials.name, email: credentials.email, password: credentials.password, userType: credentials.userType }),
+            });
+            const json = await response.json();
+            console.log("signUp registered", json);
+
+            if (json.success) {
+                localStorage.setItem('accessToken', json.authtoken);
+                // Reset and redirect
+                setCredentials({ name: "", email: "", password: "", userType: "user", secrectKey: "" });
+                navigate('/login');
+            }
+            else {
+                alert("Invalid password or user exists..");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Signup failed due to server error");
         }
     }
+
     const onChange = (e) => {
         setCredentials({ ...credentials, [e.target.name]: e.target.value })
     }
-    return (
-        <div>
-            <form onSubmit={handleClick}>
-                <div className="form-group">
-                    <label>User Type</label>
-                    <div className="radio-div">
-                        <label className="radio-label">
-                            <input type="radio" name='userType' value="user"
-                                checked={credentials.userType === "user"}
-                                onChange={onChange}
-                            />
-                            User
-                        </label>
-                        <label className="radio-label">
-                            <input type="radio" name='userType' value="admin"
-                                checked={credentials.userType === "admin"}
-                                onChange={onChange}
-                            />
-                            Admin
-                        </label>
-                    </div>
-                </div>
-                {credentials.userType === "admin" ? (
-                    <div className="form-group">
-                        <label >Secrect Key (Admin Only)</label>
-                        <input type="text" name="secrectKey" placeholder="Enter Secrect Key" value={credentials.secrectKey} onChange={onChange} />
-                    </div>
-                ) : ""}
 
-                <div className="form-group">
-                    <label htmlFor="name">User Name</label>
-                    <input type="text" className="form-control" name="name" id="name" placeholder="Enter userName" value={credentials.name} onChange={onChange} required />
+    return (
+        <div className="auth-container">
+            <div className="auth-card">
+                <h2 className="auth-title">Create Account</h2>
+                <p className="auth-subtitle">Join us and explore the latest trends</p>
+
+                <form onSubmit={handleClick}>
+                    <div className="form-group">
+                        <div className="radio-group">
+                            <label className="radio-option">
+                                <input
+                                    type="radio"
+                                    name='userType'
+                                    value="user"
+                                    checked={credentials.userType === "user"}
+                                    onChange={onChange}
+                                />
+                                <span className="radio-content">User</span>
+                            </label>
+                            <label className="radio-option">
+                                <input
+                                    type="radio"
+                                    name='userType'
+                                    value="admin"
+                                    checked={credentials.userType === "admin"}
+                                    onChange={onChange}
+                                />
+                                <span className="radio-content">Admin</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    {credentials.userType === "admin" && (
+                        <div className="form-group">
+                            <label>Secret Key</label>
+                            <input
+                                type="text"
+                                className="auth-input"
+                                name="secrectKey"
+                                placeholder="Enter Admin Secret Key"
+                                value={credentials.secrectKey}
+                                onChange={onChange}
+                            />
+                        </div>
+                    )}
+
+                    <div className="form-group">
+                        <label htmlFor="name">Full Name</label>
+                        <input
+                            type="text"
+                            className="auth-input"
+                            name="name"
+                            id="name"
+                            placeholder="Enter your name"
+                            value={credentials.name}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            type="email"
+                            className="auth-input"
+                            name="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            value={credentials.email}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            type="password"
+                            className="auth-input"
+                            name="password"
+                            id="password"
+                            placeholder="Create a password"
+                            value={credentials.password}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" className="auth-btn">Sign Up</button>
+                </form>
+
+                <div className="auth-link">
+                    Already have an account? <Link to="/login">Login</Link>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="email">Email</label>
-                    <input type="email" className="form-control" name="email" id="email" placeholder="Enter Email" value={credentials.email} onChange={onChange} required />
-                </div>
-                <div className="form-group">
-                    <label htmlFor="password">Password</label>
-                    <input type="password" className="form-control" name="password" id="password" placeholder="Password" value={credentials.password} onChange={onChange} required />
-                </div>
-                <button type="submit" className="btn btn-primary">Sign Up</button>
-            </form>
+            </div>
         </div>
     )
 }

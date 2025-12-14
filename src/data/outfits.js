@@ -1,67 +1,106 @@
-import EEG from '../assets/image/EEG.png'
-import SFD from '../assets/image/SFD.png'
+import WD from '../assets/image/white_dress.png'
+import PT from '../assets/image/grey_polo_shirt.png'
+import SH from '../assets/image/Structured-High-Collar Shirt.png'
+import BP from '../assets/image/blue_puffer_vest.png'
+import MM from '../assets/image/mountmiller.png'
+import OB from '../assets/image/off-shoulder_bodycon.png'
+import TS from '../assets/image/t-shirt.png'
+import TD from '../assets/image/two_tone_dress.png'
+import WP from '../assets/image/woven-pant.png'
+import BD from '../assets/image/black_dress.png'
+
 export const outfits = [
   // Women's Outfits
   {
-    id: 'w_outfit1', name: 'Elegant Evening Gown', gender: 'women',
-    description: 'A sophisticated floor-length gown with a sleek design, perfect for galas and black-tie events.',
-    image: EEG, price: 15000,
+    id: 'w_outfit1',
+    name: 'White Dress',
+    gender: 'women',
+    description: 'A classic white dress perfect for elegant occasions.',
+    image: WD,
+    price: 15000,
+    modelPath: '/model/white_dress.glb'
+  },
+  {
+    id: 'w_outfit2',
+    name: 'Off-Shoulder Bodycon',
+    gender: 'women',
+    description: 'A stunning off-shoulder bodycon dress that enhances your silhouette.',
+    image: OB,
+    price: 12000,
+    modelPath: '/model/off-shoulder_bodycon.glb'
+  },
+  {
+    id: 'w_outfit3',
+    name: 'Two Tone Dress',
+    gender: 'women',
+    description: 'A chic two-tone dress for a modern look.',
+    image: TD,
+    price: 18000,
+    modelPath: '/model/two_tone_dress.glb'
+  },
+  {
+    id: 'w_outfit4',
+    name: 'Woven Pants',
+    gender: 'women',
+    description: 'Comfortable woven pants suitable for any casual setting.',
+    image: WP,
+    price: 4500,
+    modelPath: '/model/woven-pant.glb'
+  },
+  {
+    id: 'w_outfit5',
+    name: 'Black Dress',
+    gender: 'women',
+    description: 'A classic black dress for evening wear.',
+    image: BD,
+    price: 9500,
     modelPath: '/model/black_dress.glb'
   },
+
   // Men's Outfits
-//   {
-//     id: 'm_outfit1', name: 'Formal Suit Set', gender: 'men',
-//     description: 'A sophisticated two-piece suit with a tailored jacket and trousers, designed for formal business and celebratory events.',
-//     image: FSS, price: 25000
-//   },
-//   {
-//     id: 'm_outfit2', name: 'Casual Denim Jacket', gender: 'men',
-//     description: 'A durable and versatile denim jacket, ideal for a relaxed, everyday look that never goes out of style.',
-//     image: CDJ, price: 11000
-//   },
-//   {
-//     id: 'm_outfit3', name: 'Sporty Tracksuit', gender: 'men',
-//     description: 'A lightweight and breathable tracksuit, perfect for exercise, lounging, or a comfortable, athletic-inspired outfit.',
-//     image: ST, price: 8500
-//   },
-//   {
-//     id: 'm_outfit4', name: 'Slim-Fit Chinos', gender: 'men',
-//     description: 'A modern, tapered pair of chino pants that provide a sleek fit and can be effortlessly styled for any occasion.',
-//     image: SFC, price: 9500,
-//     modelPath: '/model/slim_chinos.glb'
-//   },
-//   {
-//     id: 'm_outfit5', name: 'Leather Biker Jacket', gender: 'men',
-//     description: 'A classic leather jacket with an asymmetrical zipper and bold collar, designed for a rebellious and cool aesthetic.',
-//     image: LBJ, price: 32000
-//   },
-//   {
-//     id: 'm_outfit6', name: 'Printed Hawaiian Shirt', gender: 'men',
-//     description: 'A loose, button-down shirt with a bold tropical pattern, perfect for a vacation or a fun, relaxed weekend look.',
-//     image: PHS, price: 5800
-//   },
-//   {
-//     id: 'w_dark_tulle_mini', 
-//     name: 'Gothic Tulle Sleeve Off-Shoulder Mini', 
-//     gender: 'men',
-//     description: 'A charming black mini dress featuring a fitted velvet-like bodice, an off-shoulder neckline with a ruffled trim, and dramatic sheer tulle balloon sleeves. Perfect for an edgy or romantic evening out.',
-//     image: DRM,
-//     price: 7200 
-// },
-// {
-//     id: 'm_corduroy_shacket', 
-//     name: 'Tan Corduroy Overshirt', 
-//     gender: 'men',
-//     description: 'A relaxed-fit overshirt (shacket) in a rich tan wide-wale corduroy fabric. Features a chest pocket and button front, perfect for a casual, layered vintage look.',
-//     image: CS, // Variable for the corduroy shirt image
-//     price: 5400 
-// },
-// {
-//     id: 'm_techwear_hoodie', 
-//     name: 'Two-Tone Layered Street Hoodie', 
-//     gender: 'men',
-//     description: 'A contemporary tech-streetwear hoodie featuring a gray short-sleeve overlay on black long sleeves, a large pouch pocket, drawstring details, and woven utility straps at the hem.',
-//     image: TH, // Variable for the gray/black hoodie image
-//     price: 6500 
-// },
+  {
+    id: 'm_outfit1',
+    name: 'Polo Shirt',
+    gender: 'men',
+    description: 'A sophisticated polo shirt designed for casual and smart-casual events.',
+    image: PT,
+    price: 25000,
+    modelPath: '/model/grey_polo_shirt.glb'
+  },
+  {
+    id: 'm_outfit2',
+    name: 'Structured High-Collar Shirt',
+    gender: 'men',
+    description: 'A crisp, high-collar shirt for a sharp, professional look.',
+    image: SH,
+    price: 8500,
+    modelPath: '/model/Structured-High-Collar Shirt.glb'
+  },
+  {
+    id: 'm_outfit3',
+    name: 'Blue Puffer Vest',
+    gender: 'men',
+    description: 'Warm and stylish blue puffer vest for chilly days.',
+    image: BP,
+    price: 5500,
+    modelPath: '/model/blue_puffer_vest.glb'
+  },
+  {
+    id: 'm_outfit4',
+    name: 'Mount Miller Jacket',
+    gender: 'men',
+    description: 'Rugged outdoor jacket for adventure and style.',
+    image: MM,
+    price: 12500,
+    modelPath: '/model/mountmiller.glb'
+  },
+  {
+    id: 'm_outfit5',
+    name: 'Classic T-Shirt',
+    gender: 'men',
+    description: 'Essential cotton t-shirt for everyday comfort.',
+    image: TS,
+    price: 2500,
+    modelPath: '/model/t-shirt.glb'
+  },
 ];

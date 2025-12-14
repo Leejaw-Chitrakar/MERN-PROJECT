@@ -1,14 +1,17 @@
 import { createBrowserRouter } from "react-router-dom";
+import React, { Suspense } from 'react';
 import RootLayout from "./layout/RootLayout";
-import Home from "./pages/Home";
-// import LoginPage from "./pages/LoginPage";
-import SignupPage from "./pages/SignupPage";
-import Login from "./pages/Login";
-import Profile from "./pages/Profile"
-// import Alert from "./pages/Alert";
-import Cart from "./pages/Cart";
-// import Complains from './pages/Complains'
-// import Profile from './pages/Profile'
+
+// Lazy load pages
+const Home = React.lazy(() => import("./pages/Home"));
+const Login = React.lazy(() => import("./pages/Login"));
+const SignupPage = React.lazy(() => import("./pages/SignupPage"));
+const Profile = React.lazy(() => import("./pages/Profile"));
+const Cart = React.lazy(() => import("./pages/Cart"));
+
+// Loading fallback
+const Loading = () => <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>Loading...</div>;
+
 
 const router = createBrowserRouter([
   {
@@ -17,25 +20,25 @@ const router = createBrowserRouter([
     children: [
       {
         path: "login",
-        element: <Login />,
+        element: <Suspense fallback={<Loading />}><Login /></Suspense>,
       },
       {
         path: "signup",
-        element: <SignupPage />,
+        element: <Suspense fallback={<Loading />}><SignupPage /></Suspense>,
       },
       {
         path: "cart",
-        element: <Cart />,
+        element: <Suspense fallback={<Loading />}><Cart /></Suspense>,
       },
-       {
+      {
         path: "profile",
-        element: <Profile />,
+        element: <Suspense fallback={<Loading />}><Profile /></Suspense>,
       },
       {
         path: "/",
 
         index: true,
-        element: <Home />,
+        element: <Suspense fallback={<Loading />}><Home /></Suspense>,
       },
     ],
   },

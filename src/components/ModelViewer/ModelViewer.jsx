@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader";
 import "./ModelViewer.css";
 
 const ModelViewer = ({ modelPath }) => {
@@ -59,13 +60,17 @@ const ModelViewer = ({ modelPath }) => {
 
     // We'll animate scale towards a targetScale for a smooth effect
 
+    // Enable auto-rotation
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.0; // Adjust speed as needed
+
     const animate = () => {
       requestAnimationFrame(animate);
       controls.update();
-      // auto-rotate model if loaded
-      if (modelRef.current) {
-        modelRef.current.rotation.y += 0.006;
-        // smooth scale interpolation towards target
+      // Manual mesh rotation removed in favor of controls.autoRotate
+
+      if (modelRef.current && targetScaleRef.current !== 1) {
+        // Keep the scale interpolation
         const desired = baseScaleRef.current.clone().multiplyScalar(targetScaleRef.current);
         modelRef.current.scale.lerp(desired, 0.08);
       }
@@ -118,11 +123,24 @@ const ModelViewer = ({ modelPath }) => {
 
     if (!modelPath) return;
 
+    let isMounted = true; // Track mount status to prevent race conditions
     setLoading(true);
     const loader = new GLTFLoader();
+
+    // Setup Draco loader
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('/draco/');
+    dracoLoader.setDecoderConfig({ type: 'js' }); // Optional: force JS decoder if WASM fails
+    loader.setDRACOLoader(dracoLoader);
+
     loader.load(
       modelPath,
       (gltf) => {
+        if (!isMounted) {
+          dracoLoader.dispose();
+          return;
+        }
+
         const model = gltf.scene || gltf.scenes[0];
         const box = new THREE.Box3().setFromObject(model);
         const size = new THREE.Vector3();
@@ -142,19 +160,26 @@ const ModelViewer = ({ modelPath }) => {
         try {
           if (model.scale) baseScaleRef.current = model.scale.clone();
         } catch (e) {
-          baseScaleRef.current = new THREE.Vector3(1,1,1);
+          baseScaleRef.current = new THREE.Vector3(1, 1, 1);
         }
         targetScaleRef.current = 1;
         setLoading(false);
         setError(null);
+        dracoLoader.dispose();
       },
       undefined,
       (err) => {
+        if (!isMounted) return;
         console.error("Model load error:", err);
         setLoading(false);
         setError(err?.message || "Failed to load model");
+        dracoLoader.dispose();
       }
     );
+
+    return () => {
+      isMounted = false; // Cancel updates on cleanup
+    };
   }, [modelPath]);
 
   return (
