@@ -1,31 +1,31 @@
-import mongoose from 'mongoose';
-const { Schema } = mongoose;
+const mongoose = require('mongoose');
+const {Schema} = mongoose;
 
 const ProductSchema = new Schema({
-    user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
+    user:{
+         type: mongoose.Schema.Types.ObjectId,
+            ref: "User"
     },
-    name: {
-        type: String,
+    name:{
+        type: String,   
         required: true
     },
-    description: {
+    description:{
         type: String,
         required: true,
     },
-    image: {
+    image:{
         type: String,
         required: true
     },
-    price: {
+    price:{
         type: Number,
         required: true
     },
-    date: {
+    date:{
         type: Date,
         default: Date.now
     }
 });
 
-export default mongoose.model('Product', ProductSchema);
+module.exports = mongoose.model('product', ProductSchema);

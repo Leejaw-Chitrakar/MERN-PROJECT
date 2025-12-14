@@ -1,21 +1,21 @@
-// const mongoose = require('mongoose');
-import mongoose from "mongoose";
-const dbName = "VibeCulture"  
-const mongoURI = "mongodb://localhost:27017"
+const mongoose = require('mongoose');
+// const { db_username, db_password } = require('./config');
 
-const connectToMongo = async () =>{
+// Your connection URI remains the same
+const mongoURI = "mongodb://localhost:27017/inotebook"
+// const mongoURI = `mongodb+srv://${process.env.db_username}:${process.env.db_password}@cluster0.pv6yi5w.mongodb.net/?appName=Cluster0`
+
+const connectToMongo = async () => {
     try {
-        await mongoose.connect(mongoURI, {
-            dbName: dbName,
-            useNewUrlParser: true,
-            useUnifiedTopology: true
-        });
-    // mongoose.connect(mongoURI,()=>{
+        // --- CHANGE IS HERE: Remove the options object ---
+        await mongoose.connect(mongoURI); 
+        
         console.log("connected to mongo successfully");
-    // }) 
-} catch (error) {
-    console.error('Error connecting to MongoDB:', error);
-    process.exit(1);
+    } catch (error) {
+        console.error('Error connecting to MongoDB:', error);
+        // It's good practice to exit the process if the DB connection fails
+        process.exit(1); 
+    }
 }
-}
-export default connectToMongo;
+
+module.exports = connectToMongo;

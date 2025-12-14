@@ -1,19 +1,22 @@
-import jwt from "jsonwebtoken";
-const JWT_SECRET = 'Harryisagoodb$oy';
+const jwt = require('jsonwebtoken');
+// const { JWT_SECRET } = require('../config');
 
 const fetchuser = (req, res, next) => {
     // Get the user from the jwt token and add id to req object
     const token = req.header('auth-token');
+    console.log(token);
     if (!token) {
-        return res.status(401).send({ error: "Please authenticate using a valid token" });
+      return res.status(401).send({ error: "Please authenticate using a valid token" })
     }
     try {
-        const data = jwt.verify(token, JWT_SECRET);
+        const data = jwt.verify(token, "YourSecretKey");
         req.user = data.user;
         next();
     } catch (error) {
-        res.status(401).send({ error: "Please authenticate using a valid token" });
+        console.log(error);
+        res.status(401).send({ error: "Please authenticate using a valid token" })
     }
+
 };
 
-export default fetchuser;
+module.exports = fetchuser;

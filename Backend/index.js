@@ -1,26 +1,24 @@
-// ...existing code...
-import connectToMongo from "./db.js";
-import express from "express";
-import authRoutes from "./routes/auth.js";
-// import notesRoutes from "./routes/notes.js";
+const connectToMongo = require("./db");
+const express = require('express');
+const cors = require('cors'); // Import the cors package
 connectToMongo();
-const app = express();
+const app = express()
 const port = 5000;
-import cors from 'cors';
+//use cors middleware
 app.use(cors());
-// import cors from 'cors';
 // Middleware to parse JSON requests
 app.use(express.json());
-// app.use(cors());
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.send('Backend is running')
+  
 })
 // Available Routes 
-app.use('/api/auth', authRoutes); 
-// app.use('/api/notes', notesRoutes);
+app.use('/api/products', require('./routes/products'));
+app.use('/api/auth', require('./routes/auth')); 
+app.use('/api/notes', require('./routes/notes'));
 
 app.listen(port, () => {
-  console.log(`Example app listening on port http://localhost: ${port}`)
+  console.log(`Example app listening on port http://localhost:${port}`)
 })
-// ...existing code...
+

@@ -1,9 +1,9 @@
-import express from 'express';
+const express = require('express');
 const router = express.Router();
-import fetchuser from '../middleware/fetchuser.js';
-import Product from '../models/Product.js';
-import checkAdmin from '../middleware/checkAdmin.js';
-import { body, validationResult } from 'express-validator';
+const fetchuser = require('../middleware/fetchuser')
+const Product = require("../models/Product");
+const checkAdmin = require('../middleware/checkAdmin');
+const {body, validationResult} = require('express-validator');
 
 //Route 0: Get all the products in Public removing the middleware
 router.get('/allproducts', async (req, res) =>{
@@ -148,4 +148,4 @@ router.delete('/admin/deleteproduct/:id', checkAdmin, async (req, res) =>{
         res.status(500).send("Internal Server Error");
     }
 });
-export default router;
+module.exports = router 

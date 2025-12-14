@@ -1,9 +1,8 @@
-import express from 'express';
-import fetchuser from '../middleware/fetchuser.js';
-import Note from '../models/Note.js';
-import { body, validationResult } from 'express-validator';
-
+const express = require('express');
 const router = express.Router();
+const fetchuser = require('../middleware/fetchuser')
+const Note = require('../models/Note')
+const { body, validationResult } = require('express-validator');
 
 //Route 1: Get all the notes using: GET "/api/notes/fetchallnotes". login required
 router.get('/fetchallnotes', fetchuser, async (req, res) => {
@@ -98,5 +97,4 @@ router.delete('/deletenote/:id', fetchuser, async (req, res) => {
         res.status(500).send("Internal Server Error");
     }
 })
-// module.exports = router 
-export default router;
+module.exports = router 
