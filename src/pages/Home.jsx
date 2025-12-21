@@ -19,6 +19,8 @@ const Home = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false);
   const [priceFilter, setPriceFilter] = useState("");
+  const [showSignInPassword, setShowSignInPassword] = useState(false);
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
 
   const handlePriceChange = (event) => {
     setPriceFilter(event.target.value);
@@ -117,13 +119,12 @@ const Home = () => {
             value={priceFilter}
             placeholder="enter your range"
           />
-          
         </div>
 
         <div className={activeGender === "women" ? "" : "hidden"}>
           <h2 className="section-header">Women's Collection</h2>
           <h3>Available Products:</h3>
-            <div className="gallery">
+          <div className="gallery">
             {filterPrice
               .filter((outfit) => outfit.gender === activeGender)
               .map((outfit) => (
@@ -143,7 +144,7 @@ const Home = () => {
                       onBuyNow={handleBuyNow}
                     />
                   </li>
-          </ul>
+                </ul>
               ))}
           </div>
           <div
@@ -165,10 +166,10 @@ const Home = () => {
           </div>
         </div>
 
-         <div className={activeGender === "men" ? "" : "hidden"}>
-          <h2 className="section-header">Women's Collection</h2>
+        <div className={activeGender === "men" ? "" : "hidden"}>
+          <h2 className="section-header">Men's Collection</h2>
           <h3>Available Products:</h3>
-            <div className="gallery">
+          <div className="gallery">
             {filterPrice
               .filter((outfit) => outfit.gender === activeGender)
               .map((outfit) => (
@@ -188,12 +189,12 @@ const Home = () => {
                       onBuyNow={handleBuyNow}
                     />
                   </li>
-          </ul>
+                </ul>
               ))}
           </div>
-          <div 
-          className="gallery"
-           style={{ display: Number(priceFilter) === 0 ? "" : "none" }}
+          <div
+            className="gallery"
+            style={{ display: Number(priceFilter) === 0 ? "" : "none" }}
           >
             {filteredOutfits
               .filter((outfit) => outfit.gender === "men")
@@ -247,7 +248,7 @@ const Home = () => {
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
-              type="password"
+              type={showSignInPassword ? "text" : "password"}
               id="password"
               name="password"
               placeholder="Enter your password"
@@ -299,7 +300,7 @@ const Home = () => {
           <div className="form-group">
             <label htmlFor="signUpPassword">Password</label>
             <input
-              type="password"
+              type={showSignUpPassword ? "text" : "password"}
               id="signUpPassword"
               name="password"
               placeholder="Create a password"

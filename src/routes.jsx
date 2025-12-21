@@ -8,6 +8,7 @@ const Login = React.lazy(() => import("./pages/Login"));
 const SignupPage = React.lazy(() => import("./pages/SignupPage"));
 const Profile = React.lazy(() => import("./pages/Profile"));
 const Cart = React.lazy(() => import("./pages/Cart"));
+const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
 
 // Loading fallback
 const Loading = () => <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>Loading...</div>;
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
       {
         path: "profile",
         element: <Suspense fallback={<Loading />}><Profile /></Suspense>,
+      },
+      {
+        path: "admin",
+        element: <Suspense fallback={<Loading />}><AdminDashboard /></Suspense>,
       },
       {
         path: "/",

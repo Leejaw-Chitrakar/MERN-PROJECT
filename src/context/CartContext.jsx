@@ -5,7 +5,11 @@ const CartContext = createContext();
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState({}); // { [productId]: { ...product, quantity } }
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem("cart");
+    return savedCart ? JSON.parse(savedCart) : {};
+  }); // { [productId]: { ...product, quantity } }
+
   const [cartCount, setCartCount] = useState(0);
   const [cartTotal, setCartTotal] = useState(0);
   const [showMessage, setShowMessage] = useState(false);
@@ -50,7 +54,13 @@ export const CartProvider = ({ children }) => {
     });
   };
 
+  const clearCart = () => {
+    setCart({});
+  };
+
   useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+
     // Calculate cart count and total price
     let count = 0;
     let total = 0;
@@ -70,7 +80,7 @@ export const CartProvider = ({ children }) => {
   }, [showMessage]);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, cartCount, cartTotal, updateCartItem, removeFromCart }}>
+    <CartContext.Provider value={{ cart, addToCart, cartCount, cartTotal, updateCartItem, removeFromCart, clearCart }}>
       {children}
       {showMessage && (
         <div

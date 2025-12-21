@@ -1,11 +1,13 @@
 import React from "react";
 import { Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import "./cart.css";
 
 const Cart = () => {
-  const { cart, updateCartItem, removeFromCart } = useCart();
+  const { cart, updateCartItem, removeFromCart, clearCart } = useCart();
   const cartItems = Object.values(cart);
+  const navigate = useNavigate();
 
   // If the cart is empty, show a message
   if (cartItems.length === 0) {
@@ -23,6 +25,15 @@ const Cart = () => {
     (total, item) => total + item.price * item.quantity,
     0
   );
+
+  const handleCheckout = () => {
+    // Simulate checkout process
+    if (confirm("Proceed to checkout? This will clear your cart.")) {
+      clearCart();
+      alert("Checkout successful! Thank you for your purchase.");
+      navigate("/");
+    }
+  };
 
   return (
     <div className="cart-container">
@@ -71,7 +82,7 @@ const Cart = () => {
           NRS {subtotal.toLocaleString()}
         </span>
       </div>
-      <button className="cart-checkout-btn">Proceed to Checkout</button>
+      <button className="cart-checkout-btn" onClick={handleCheckout}>Proceed to Checkout</button>
     </div>
   );
 };

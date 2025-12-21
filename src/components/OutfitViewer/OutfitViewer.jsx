@@ -18,7 +18,7 @@ const OutfitViewer = ({ outfit, isOpen, onClose }) => {
           <div className="viewer-price">NRS {outfit?.price?.toLocaleString()}</div>
         </div>
         <button className="close-btn" onClick={onClose}>
-          <i className="fas fa-times"></i>
+          <i className="fas fa-times">X</i>
         </button>
       </div>
     </div>

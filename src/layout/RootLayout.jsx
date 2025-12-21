@@ -1,12 +1,31 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { getProfile } from '../api/auth';
 import { useCart } from "../context/CartContext";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "antd";
 import "./../components/Header/Header.css"; // Import header styles
 
 const RootLayout = () => {
   const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();
+  const location = useLocation();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      if (token) {
+        try {
+          const profile = await getProfile(token);
+          if (profile.userType === 'admin') {
+            setIsAdmin(true);
+          }
+        } catch (error) {
+          console.error("Failed to fetch profile", error);
+        }
+      }
+    };
+    checkAdmin();
+  }, [token]);
 
   const handleCart = () => {
     navigate("/cart");
@@ -24,40 +43,42 @@ const RootLayout = () => {
     navigate("/signup");
   };
 
-  const { cartCount} = useCart();
+  const { cartCount } = useCart();
   return (
     <div>
       <header>
         <div className="logo">
           <i className="fas fa-tshirt"></i>
-          <img src=".\src\assets\logo.png" alt="logo" />          
+          <img src=".\src\assets\logo.png" alt="logo" />
           <Link to="/" style={{ textDecoration: "none" }}>
             <span>VibeCouture</span>
           </Link>
         </div>
         <p className="tagline">Explore outfits in immersive 3D</p>
         <div className="header-actions">
-          <button
-            className="cart-btn"
-            onClick={handleCart}
-            style={{
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            <i className="fas fa-shopping-cart mr-2"></i>
-            <span style={{ marginRight: 8 }}>Cart</span>
-            <span
+          {location.pathname !== '/login' && location.pathname !== '/' && (
+            <button
+              className="cart-btn"
+              onClick={handleCart}
               style={{
-                background: "#ff6b6b",
-                color: "#fff",
-                borderRadius: "50%",
-                fontSize: "1rem",
+                display: "flex",
+                alignItems: "center",
               }}
             >
-              {cartCount}
-            </span>
-          </button>
+              <i className="fas fa-shopping-cart mr-2"></i>
+              <span style={{ marginRight: 8 }}>Cart</span>
+              <span
+                style={{
+                  background: "#ff6b6b",
+                  color: "#fff",
+                  borderRadius: "50%",
+                  fontSize: "1rem",
+                }}
+              >
+                {cartCount}
+              </span>
+            </button>
+          )}
           {token ? (
             <>
               <Link to="/" style={{ color: "grey", textDecoration: "none" }}>
@@ -69,6 +90,14 @@ const RootLayout = () => {
               >
                 Profile
               </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  style={{ color: "grey", textDecoration: "none" }}
+                >
+                  Admin
+                </Link>
+              )}
               {/* <Link to="/complain" style={{ color: "grey" , textDecoration:"none"}} ></Link> */}
               <Button
                 type="primary"
